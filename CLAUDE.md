@@ -19,9 +19,12 @@ it is built this way: [docs/decisions.md](docs/decisions.md).
 
 | File | What |
 |---|---|
-| `main.rs` | Commands: list, open, run, statusline, setup, status, use, startup, pane-event, remind |
+| `main.rs` | Commands. For people: `list`, `open`, `run`, `setup`, `status`, `use`, `--version` (`-V`). Called by Herdr, Claude Code, the build or the plugin itself: `statusline`, `startup`, `pane-event`, `remind`, `remind-pane`, `move`, `move-pane`, `install-bin` |
 | `app.rs`, `ui.rs`, `theme.rs` | The list: state and keys, drawing, colours |
 | `store.rs` | `accounts.json`: accounts, active, spaces |
+| `config.rs` | Settings from `config.toml`: reading them, saving single values |
+| `paths.rs` | Where the plugin's files live, and writing them safely |
+| `time.rs` | Clock helpers: now, the month of a time, short durations |
 | `usage.rs` | Usage readings per account and the limit check |
 | `probe.rs` | Limit readings from Claude Code's `/usage`, run headless |
 | `launch.rs` | Picking the account (with fallback) and starting `claude` |
@@ -33,6 +36,8 @@ it is built this way: [docs/decisions.md](docs/decisions.md).
 | `sessions.rs` | The account and the conversation of each running session, per Herdr pane |
 | `relocate.rs` | Moving a running session to another account (`m` in the Agents tab) |
 | `carry.rs` | The start options and model a moved session keeps |
+| `signin.rs` | Signing in: runs Claude Code's `claude auth login` in the list's dialog, or in the terminal for the launcher |
+| `login.rs` | Which login each account's `.claude.json` names, and accounts that share one login and its limits |
 | `info.rs` | Who an account is signed in as (`claude auth status`), and the list's noted check the launcher reuses |
 | `herdr.rs`, `pane.rs` | Herdr's command line: spaces, panes, labels, the open action |
 
@@ -50,7 +55,8 @@ it is built this way: [docs/decisions.md](docs/decisions.md).
   (shell startup file, `~/.claude/settings.json`), and back up first. The
   one exception is folding an account folder's copies back into `~/.claude`
   (`mirror.rs`: a file saved over its link, a cache folder; see decisions),
-  which backs up what it replaces.
+  which backs up what it replaces. The list's note of the panes it opened
+  is in the state directory Herdr gives the plugin (`pane.rs`).
 - Removing an account must never follow a link into `~/.claude`.
 - `Esc` never closes the list; `q` asks with `y`.
 
