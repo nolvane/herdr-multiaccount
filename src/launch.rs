@@ -458,8 +458,9 @@ pub fn clean_env(cmd: &mut Command) {
 /// The process groups `run_stoppable_within` has running, so a list that
 /// closes can stop them (`stop_running`): they run in groups of their own,
 /// which a closed pane's hangup does not reach. Only read-only calls
-/// (`claude auth status`) are noted here; a sign-out's `claude auth logout`
-/// and a limit reading are never stopped half-way by a list that closes.
+/// (`claude auth status` outside a sign-out) are noted here; a sign-out,
+/// its checks included, and a limit reading are never stopped half-way by a
+/// list that closes.
 static RUNNING: std::sync::Mutex<Vec<u32>> = std::sync::Mutex::new(Vec::new());
 
 /// Takes a group off `RUNNING` when its `run_within` returns, on every
