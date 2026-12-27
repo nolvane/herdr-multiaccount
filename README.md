@@ -324,9 +324,10 @@ Optional. Copy `config.toml.example` to the directory
 
 ## Files
 
-What the plugin keeps is in its config directory
+The plugin's files are in its config directory
 (`~/.config/herdr/plugins/config/multiaccount/`), except a note of the list
-panes it opened, which is in the state directory Herdr gives it. Setup also
+panes it opened, which is in the state directory Herdr gives it. API keys are
+in the system's keychain, not in a file. Setup also
 changes your shell's startup file and `~/.claude/settings.json`. In the config
 directory:
 
@@ -340,10 +341,10 @@ directory:
 | `homes/<account>/` | Holds that folder; for an account from version 1.0.0 also its old folder, used until it signs in again |
 | `homes/<account>.new` | Notes that the account signed in in its new folder and never goes back to the old one |
 | `bin/herdr-multiaccount` | The copy the shell function and status line run |
-| `backups/` | Files replaced by setup or when a link was restored, and what a removed account had besides links and its login; only you can open it, and each copy keeps the original's permissions |
+| `backups/` | Files replaced by setup or when a link was restored, and what a removed account's folder held of its own (not its links, its login and Claude Code's own service files); only you can open it, and each copy keeps the original's permissions |
 | `probe/` | Where the limit checks, sign-ins, login checks and sign-outs run (empty) |
 | `sessions/<pane>.json` | The account of each session started through the plugin, removed when it ends |
-| `moving/<pane>.json` | A move that runs, with its result until a list or popup has shown it; only you can read it |
+| `moving/<pane>.json`, `moving/<pane>.report` | A move that runs, with its result until a list or popup has shown it; only you can read it |
 | `moves/<pane>.json` | The start options a moved session takes along, read once by its new start; only you can read it, and it counts for 2 minutes |
 | `conversations/<pane>.json` | Which conversation each Claude Code pane holds, from its status line; dropped after a week |
 | `accounts.lock`, `usage/<account>.lock`, `homes/<account>.lock` | Empty; keep two processes from writing the same file at once |

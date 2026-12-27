@@ -1,8 +1,9 @@
-//! Where things live. What the plugin keeps is in one directory, the
+//! Where things live. The plugin's files are in one directory, the
 //! plugin's config directory, so the `claude` shell function (which runs
 //! outside Herdr's plugin environment) finds the same files as the list.
 //! Only the list's note of the panes it opened is in the state directory
-//! Herdr gives the plugin (`pane.rs`), and setup changes the shell's startup
+//! Herdr gives the plugin (`pane.rs`), API keys are in the system's keychain
+//! (`secret.rs`), and setup changes the shell's startup
 //! file and `~/.claude/settings.json` (`setup.rs`).
 //!
 //! ```text
@@ -17,7 +18,7 @@
 //! <config>/backups/          files replaced while setting up or healing links, and what a removed account had
 //! <config>/probe/            where limit checks, sign-ins, login checks and sign-outs run (empty)
 //! <config>/sessions/<pane>.json the account of a running session
-//! <config>/moving/<pane>.json a move that runs, and its result
+//! <config>/moving/<pane>.json, .report a move that runs, and its result
 //! <config>/moves/<pane>.json the start options a moved session takes along, read once
 //! <config>/conversations/<pane>.json the conversation in a Claude Code pane
 //! <config>/accounts.lock, usage/<id>.lock, homes/<id>.lock empty; one writer at a time

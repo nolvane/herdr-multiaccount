@@ -19,7 +19,7 @@ it is built this way: [docs/decisions.md](docs/decisions.md).
 
 | File | What |
 |---|---|
-| `main.rs` | Commands. For people: `list`, `open`, `run`, `setup`, `status`, `use`, `--version` (`-V`). Called by Herdr, Claude Code, the build or the plugin itself: `statusline`, `startup`, `pane-event`, `remind`, `remind-pane`, `move`, `move-pane`, `install-bin` |
+| `main.rs` | Commands. For people: `list`, `open` (also Herdr's action), `run` (also the `claude` shell function), `setup`, `status`, `use`, `--version` (`-V`). Only called by Herdr, Claude Code, the build or the plugin itself: `statusline`, `startup`, `pane-event`, `remind`, `remind-pane`, `move`, `move-pane`, `install-bin` |
 | `app.rs`, `ui.rs`, `theme.rs` | The list: state and keys, drawing, colours |
 | `store.rs` | `accounts.json`: accounts, active, spaces |
 | `config.rs` | Settings from `config.toml`: reading them, saving single values |
