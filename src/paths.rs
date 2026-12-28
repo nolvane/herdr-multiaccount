@@ -1,9 +1,13 @@
-//! Where things live. Everything the plugin keeps is in one directory, the
+//! Where things live. The plugin's files are in one directory, the
 //! plugin's config directory, so the `claude` shell function (which runs
 //! outside Herdr's plugin environment) finds the same files as the list.
+//! Only the list's note of the panes it opened is in the state directory
+//! Herdr gives the plugin (`pane.rs`), API keys are in the system's keychain
+//! (`secret.rs`), and setup changes the shell's startup
+//! file and `~/.claude/settings.json` (`setup.rs`).
 //!
 //! ```text
-//! <config>/config.toml       settings (optional, by hand)
+//! <config>/config.toml       settings (optional; `F` and `i` in the list write to it)
 //! <config>/accounts.json     accounts, active account, spaces
 //! <config>/usage/<id>.json   last usage reading per account
 //! <config>/signin/<id>.json  the list's last sign-in check per subscription
@@ -11,7 +15,13 @@
 //! <config>/homes/<id>/       its old folder from version 1.0.0, until it signs in again
 //! <config>/homes/<id>.new    the account signed in in its new folder
 //! <config>/bin/herdr-multiaccount a copy of the binary for the shell function
-//! <config>/backups/          files replaced while setting up or healing links
+//! <config>/backups/          files replaced while setting up or healing links, and what a removed account had
+//! <config>/probe/            where limit checks, sign-ins, login checks and sign-outs run (empty)
+//! <config>/sessions/<pane>.json the account of a running session
+//! <config>/moving/<pane>.json, .report a move that runs, and its result
+//! <config>/moves/<pane>.json the start options a moved session takes along, read once
+//! <config>/conversations/<pane>.json the conversation in a Claude Code pane
+//! <config>/accounts.lock, usage/<id>.lock, homes/<id>.lock empty; one writer at a time
 //! ```
 
 use std::path::PathBuf;

@@ -904,9 +904,11 @@ subscription), and the check of who an account is signed in as when its
 sign-in ended. The list froze for about a second, or for good when
 `claude` hung. Now:
 
-- every `claude auth status` runs through `launch::run_stoppable_within`
-  with a 30-second limit (`info::STATUS_LIMIT`, the same as each call of a
-  sign-out). `info::status_answer_within` tells an answer (even an empty
+- every `claude auth status` has a 30-second limit (`info::STATUS_LIMIT`,
+  the same as each call of a sign-out). It runs through
+  `launch::run_stoppable_within`, except the two checks of a sign-out,
+  before and after its logout, which run through `launch::run_within` like
+  the logout itself (`info::status_within`). `info::status_answer_within` tells an answer (even an empty
   one) from none; `info::status_text` keeps `None` for both, so the
   launcher's start check keeps its meaning ("could not ask, start
   anyway") and only gains the limit;
@@ -937,10 +939,10 @@ sign-in ended. The list froze for about a second, or for good when
   (`launch::stop_running`, on every way out of `App::run` through a drop
   guard): the thread that would stop one at its limit ends with the list,
   and a call in a process group of its own gets no hangup from the closed
-  pane. Only `claude auth status` calls are noted for this. A sign-out's
-  `claude auth logout` and a limit reading (`claude -p /usage`) run through
-  plain `launch::run_within` and are never stopped half-way by a closing
-  list: a logout cut off could leave a login behind that the list then
+  pane. Only `claude auth status` calls outside a sign-out are noted for
+  this. A sign-out (its two checks and `claude auth logout`) and a limit
+  reading (`claude -p /usage`) run through plain `launch::run_within` and
+  are never stopped half-way by a closing list: a logout cut off could leave a login behind that the list then
   believes gone. Closing the list during a sign-out still keeps the
   account (#16), and a logout that hangs after the list closed runs on as
   before this change.
