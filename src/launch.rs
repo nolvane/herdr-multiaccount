@@ -952,7 +952,9 @@ mod tests {
     }
 
     /// The group of a running `sh -c <script>` in `RUNNING`, waiting up to
-    /// `wait` for it to show up.
+    /// `wait` for it to show up. macOS' `sh` replaces itself with a script of
+    /// one command, whose process then shows as that command without `sh -c`,
+    /// so both forms count (#42).
     fn noted(script: &str, wait: std::time::Duration) -> Option<u32> {
         let until = std::time::Instant::now() + wait;
         loop {
@@ -962,7 +964,9 @@ mod tests {
                     .args(["-o", "args=", "-p", &id.to_string()])
                     .output()
                     .unwrap();
-                String::from_utf8_lossy(&out.stdout).trim() == format!("sh -c {script}")
+                let args = String::from_utf8_lossy(&out.stdout);
+                let args = args.trim();
+                args == script || args == format!("sh -c {script}")
             });
             if mine.is_some() || std::time::Instant::now() >= until {
                 return mine;
